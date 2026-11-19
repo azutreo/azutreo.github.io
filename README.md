@@ -1,29 +1,27 @@
-# 👋 About Me
+# azutreo.com
 
-I am **Nicholas**, AKA **Azutreo**, and I am a Game Developer creating games on [Roblox](https://www.roblox.com/users/9221415/profile).
+Professional portfolio: a short intro and a grid of every game I have worked on. A static SvelteKit site (Svelte 5, Tailwind CSS v4, adapter-static), fully prerendered to `build/`. It is built from the same base as [nicholasforeman.com](https://github.com/nicholasforeman/nicholasforeman.github.io).
 
-Currently working on [Anime Rivals](https://www.roblox.com/games/91946222530575/Battleground-Rivals) - an ambitious battleground game with focus on duels.
+## Editing content
 
-Previously **Programmer III @ Gamefam** and **Senior Gameplay Engineer @ Supersocial**.
+All content lives in `src/lib/data/`:
 
-## 🧰 Tech
+- `profile.ts`: name, title, intro paragraphs, hero stats, and social links.
+- `experience.ts`: the same file as on nicholasforeman.com, so changes can be copied across as-is. The games grid flattens every organization's `items` into cards, newest first. A game shows its organization's period unless it sets its own `period`.
 
-My programming specialty is **Lua/Luau**, however I have worked across a broad stack and love digging into several disciplines, including game engine internals - advanced concepts, algorithms, frameworks, and client/server replication.
+Game icons live in `static/games/`.
 
-Outside of code, I am also experienced in project management, community management, quality assurance, and general IT/cybersecurity.
+## Scripts
 
-**Languages:** Lua/Luau • C • C++ • C# • Rust • Go • Python • Java • TypeScript • JavaScript
+```sh
+bun install
+bun run dev        # local dev server
+bun run check      # svelte-check type check
+bun run lint       # oxlint
+bun run fmt        # oxfmt (fmt:check to verify)
+bun run build      # static site in build/
+```
 
-**Frontend:** Svelte • Vue • React • Tailwind • HTML/CSS
+## Deploying
 
-## 🌱 Areas of Interest
-
-Business • Law • Finance • Project Management • Community Management • Quality Assurance • IT
-
-## 🎮 Off the Clock
-
-When I am not making games on Roblox, I also love playing games. My current favorites consist of **Le Mans Ultimate**, **Balatro**, and **Counter-Strike 2**. I also used to play **Rainbow Six Siege** and **Valorant** competitively when I was in in university.
-
-# 📫 My Socials
-
-[LinkedIn](https://linkedin.com/in/nicholas-foreman) • [GitHub](https://github.com/nicholasforeman) • [Twitter/X](https://x.com/azutreo) • [Instagram](https://instagram.com/azutreo/)
+Every push to `main` builds the site and deploys `build/` to GitHub Pages through `.github/workflows/deploy.yml`. The repository's Pages source must be set to GitHub Actions, and the custom domain (azutreo.com) is set in the Pages settings, so no `CNAME` file is needed.
