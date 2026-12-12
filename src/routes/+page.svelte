@@ -1,41 +1,23 @@
 <script lang="ts">
 	import GameGrid from "#lib/components/GameGrid.svelte";
-	import Hero from "#lib/components/Hero.svelte";
-	import Section from "#lib/components/Section.svelte";
 	import { games } from "#lib/data/experience.ts";
-	import { profile } from "#lib/data/profile.ts";
 
-	const description = `${profile.name}, ${profile.title}. Every game I have worked on.`;
-	const resumeHost = new URL(profile.resumeUrl).host;
+	const title: string = "Azutreo - Game Portfolio";
+	const description: string = "Games I've worked on as Azutreo, from independent projects to studio releases.";
 </script>
 
 <svelte:head>
-	<title>{profile.name}</title>
+	<title>{title}</title>
 	<meta name="description" content={description} />
-	<meta property="og:title" content={profile.name} />
+	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 </svelte:head>
 
-<Hero {profile} gameCount={games.length} />
-
-<main class="mx-auto flex max-w-7xl flex-col gap-11 px-4 pt-12 pb-16 sm:gap-14 sm:px-8 sm:pt-16 sm:pb-24">
-	<Section id="games" title="Games">
-		<GameGrid {games} />
-	</Section>
+<main id="games" class="mx-auto max-w-7xl px-5 pt-8 pb-12 sm:px-8 sm:pt-12 sm:pb-16 lg:px-16 xl:px-20">
+	<header class="mb-7 flex flex-wrap items-center gap-4 sm:mb-10 sm:gap-6">
+		<h1 class="font-display text-4xl font-extrabold tracking-tighter sm:text-6xl">Azutreo</h1>
+		<div class="h-px grow bg-border"></div>
+		<p class="font-mono text-sm font-bold tracking-widest text-accent uppercase">{games.length} games</p>
+	</header>
+	<GameGrid {games} />
 </main>
-
-<footer class="border-t border-border">
-	<div
-		class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-8 text-muted sm:flex-row sm:items-baseline sm:justify-between sm:px-8"
-	>
-		<p>
-			Full experience and skills at
-			<a
-				class="font-medium text-accent underline decoration-muted/60 underline-offset-4 hover:decoration-accent"
-				href={profile.resumeUrl}
-				rel="me noopener">{resumeHost}</a
-			>
-		</p>
-		<p class="text-sm">&copy; {new Date().getFullYear()} {profile.name}</p>
-	</div>
-</footer>

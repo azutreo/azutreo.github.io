@@ -1,15 +1,10 @@
 # azutreo.com
 
-Professional portfolio: a short intro and a grid of every game I have worked on. A static SvelteKit site (Svelte 5, Tailwind CSS v4, adapter-static), fully prerendered to `build/`. It is built from the same base as [nicholasforeman.com](https://github.com/nicholasforeman/nicholasforeman.github.io).
+Azutreo's game portfolio is a static SvelteKit site built with Svelte 5 and Tailwind CSS v4. The page is prerendered to `build/` and works without JavaScript.
 
 ## Editing content
 
-All content lives in `src/lib/data/`:
-
-- `profile.ts`: name, title, intro paragraphs, hero stats, and social links.
-- `experience.ts`: the same file as on nicholasforeman.com, so changes can be copied across as-is. The games grid flattens every organization's `items` into cards, newest first. A game shows its organization's period unless it sets its own `period`.
-
-Game icons live in `static/games/`.
+Edit the organizations and games in `src/lib/data/experience.ts`. The grid shows each organization's games in source order, with the title, role, and studio. Add cover art to `static/games/`. Games without artwork use initials, and only games with a URL are linked.
 
 ## Scripts
 

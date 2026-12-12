@@ -2,29 +2,51 @@
 @import "@fontsource-variable/bricolage-grotesque";
 
 @theme {
-	--color-background: #12121d;
-	--color-surface: #232238;
-	--color-border: #41405b;
-	--color-foreground: #efedf9;
-	--color-muted: #bab6d0;
-	--color-accent: #c2adff;
+	--color-background: light-dark(#faf9f6, #141415);
+	--color-surface: light-dark(#eeedf0, #232325);
+	--color-border: light-dark(#dcdbe1, #37373c);
+	--color-foreground: light-dark(#1b1923, #f6f5f9);
+	--color-muted: light-dark(#595764, #bcbac5);
+	--color-accent: light-dark(#6841ca, #bda6ff);
+	--color-tint: light-dark(#eae3fc, #352d4a);
 	--font-display: "Bricolage Grotesque Variable", var(--font-sans);
 }
 
-html {
-	color-scheme: dark;
-}
-
-body {
-	@apply bg-background text-foreground antialiased;
-}
-
-::selection {
-	@apply bg-accent text-background;
-}
-
 @layer base {
-	a:focus-visible {
-		@apply outline-2 outline-offset-2 outline-accent;
+	html {
+		color-scheme: light dark;
+		overflow-y: scroll;
+	}
+
+	body {
+		@apply bg-background text-foreground antialiased;
+	}
+
+	::selection {
+		@apply bg-accent text-background;
+	}
+
+	a[href] {
+		cursor: pointer;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		a {
+			transition: color 150ms;
+		}
+	}
+}
+
+@media (prefers-contrast: more) {
+	:root {
+		--color-background: light-dark(white, black);
+		--color-foreground: light-dark(black, white);
+		--color-muted: var(--color-foreground);
+		--color-border: var(--color-foreground);
+		--color-accent: light-dark(#45218c, #dbcaff);
+	}
+
+	a {
+		text-decoration: underline;
 	}
 }

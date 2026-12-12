@@ -3,15 +3,13 @@
 
 	let { item, class: className = "" }: { item: WorkItem; class?: string } = $props();
 
-	const initials = $derived(
+	const initials: string = $derived(
 		item.name
 			.split(" ")
 			.slice(0, 2)
-			.map((word) => word[0])
+			.map((word: string): string => word[0])
 			.join(""),
 	);
-
-	const hue = $derived(255 + ([...item.name].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 45));
 </script>
 
 {#if item.icon}
@@ -19,8 +17,7 @@
 {:else}
 	<div
 		aria-hidden="true"
-		class="flex shrink-0 items-center justify-center font-display font-bold text-foreground {className}"
-		style="background: oklch(0.35 0.08 {hue});"
+		class="flex shrink-0 items-center justify-center bg-tint font-display font-bold text-accent {className}"
 	>
 		{initials}
 	</div>
