@@ -1,15 +1,19 @@
-export type RobloxGame = {
+export type LinkedGame = {
 	icon: string;
 	url: string;
-	universeId: number;
 	visits: number;
 	publisher: { name: string; url: string };
-};
+} & ({ platform: "Roblox"; universeId: number } | { platform: "Core" });
 
 export type Game = {
 	name: string;
 	role: string;
-} & (RobloxGame | { icon?: never; url?: never; studio: string });
+} & (LinkedGame | { icon?: never; url?: never; studio: string });
+
+const corePublisher: LinkedGame["publisher"] = {
+	name: "Azutreo",
+	url: "https://www.coregames.com/user/f9df3457225741c89209f6d484d0eba8",
+};
 
 export const games: Game[] = [
 	{
@@ -17,6 +21,7 @@ export const games: Game[] = [
 		role: "Founder",
 		icon: "/games/squishy-merge-tycoon.png",
 		url: "https://www.roblox.com/games/95279272515211",
+		platform: "Roblox",
 		universeId: 10772322511,
 		visits: 40_172,
 		publisher: { name: "Mega Tower Tycoons", url: "https://www.roblox.com/communities/1073576792" },
@@ -26,6 +31,7 @@ export const games: Game[] = [
 		role: "Founder",
 		icon: "/games/clean-the-mansion.png",
 		url: "https://www.roblox.com/games/134108294478152",
+		platform: "Roblox",
 		universeId: 10402282598,
 		visits: 458_180,
 		publisher: { name: "Tidy Up", url: "https://www.roblox.com/communities/434570924" },
@@ -35,6 +41,7 @@ export const games: Game[] = [
 		role: "Founder",
 		icon: "/games/battleground-rivals.png",
 		url: "https://www.roblox.com/games/91946222530575",
+		platform: "Roblox",
 		universeId: 9716769807,
 		visits: 35_400,
 		publisher: { name: "Anime Rivals Community", url: "https://www.roblox.com/communities/929460481" },
@@ -44,6 +51,7 @@ export const games: Game[] = [
 		role: "Founder",
 		icon: "/games/heaven-line-simulator.png",
 		url: "https://www.roblox.com/games/106628058766619",
+		platform: "Roblox",
 		universeId: 6578995376,
 		visits: 21_074,
 		publisher: { name: "Patience Productions", url: "https://www.roblox.com/communities/34975393" },
@@ -53,15 +61,62 @@ export const games: Game[] = [
 		role: "Founder",
 		icon: "/games/roblox-fight-club.png",
 		url: "https://www.roblox.com/games/766364417",
+		platform: "Roblox",
 		universeId: 333047473,
 		visits: 346_012,
 		publisher: { name: "Werithiel", url: "https://www.roblox.com/communities/2717224" },
+	},
+	{
+		name: "Tower of Terror",
+		role: "Creator",
+		icon: "/games/tower-of-terror.jpg",
+		url: "https://www.coregames.com/games/5012cb/tower-of-terror",
+		platform: "Core",
+		visits: 125_857,
+		publisher: corePublisher,
+	},
+	{
+		name: "Asteroid Jumper KOTH",
+		role: "Creator",
+		icon: "/games/asteroid-jumper.jpg",
+		url: "https://www.coregames.com/games/ef1198/asteroid-jumper",
+		platform: "Core",
+		visits: 96,
+		publisher: corePublisher,
+	},
+	{
+		name: "Tower of Falling",
+		role: "Creator",
+		icon: "/games/tower-of-falling.jpg",
+		url: "https://www.coregames.com/games/0cfce1/wip-fall-of-terror",
+		platform: "Core",
+		visits: 1_365,
+		publisher: corePublisher,
+	},
+	{
+		name: "Nick's Party",
+		role: "Lead Developer",
+		icon: "/games/nicks-party.jpg",
+		url: "https://www.coregames.com/games/7e8820/nicks-party",
+		platform: "Core",
+		visits: 1_405,
+		publisher: corePublisher,
+	},
+	{
+		name: "Oil War Tycoon [PREVIEW]",
+		role: "Programmer",
+		icon: "/games/oil-war-tycoon.jpg",
+		url: "https://www.coregames.com/games/86c76b/oil-war-tycoon-preview",
+		platform: "Core",
+		visits: 684,
+		publisher: corePublisher,
 	},
 	{
 		name: "Car Dealership Tycoon",
 		role: "Lead Programmer, LiveOps",
 		icon: "/games/car-dealership-tycoon.png",
 		url: "https://www.roblox.com/games/1554960397",
+		platform: "Roblox",
 		universeId: 605887098,
 		visits: 2_549_439_406,
 		publisher: { name: "Foxzie", url: "https://www.roblox.com/communities/3955051" },
@@ -71,6 +126,7 @@ export const games: Game[] = [
 		role: "Co-Creator, Senior Programmer",
 		icon: "/games/spongebob-simulator.png",
 		url: "https://www.roblox.com/games/14696958202",
+		platform: "Roblox",
 		universeId: 5066913846,
 		visits: 73_124_246,
 		publisher: { name: "Gamefam x SpongeBob", url: "https://www.roblox.com/communities/16913696" },
@@ -80,6 +136,7 @@ export const games: Game[] = [
 		role: "Programmer",
 		icon: "/games/sonic-speed-simulator.png",
 		url: "https://www.roblox.com/games/9049840490",
+		platform: "Roblox",
 		universeId: 3405618667,
 		visits: 1_553_222_720,
 		publisher: { name: "Gamefam x Sonic", url: "https://www.roblox.com/communities/13632331" },
@@ -89,6 +146,7 @@ export const games: Game[] = [
 		role: "Senior Gameplay Engineer",
 		icon: "/games/the-emote-shop.png",
 		url: "https://www.roblox.com/games/105392350798611",
+		platform: "Roblox",
 		universeId: 6481969642,
 		visits: 3_650,
 		publisher: { name: "Supersocial", url: "https://www.roblox.com/communities/32689135" },
@@ -98,6 +156,7 @@ export const games: Game[] = [
 		role: "Senior Gameplay Engineer",
 		icon: "/games/haunted-mansion-line-simulator.png",
 		url: "https://www.roblox.com/games/79509547719933",
+		platform: "Roblox",
 		universeId: 6630916461,
 		visits: 16_626,
 		publisher: { name: "Raging Storm", url: "https://www.roblox.com/communities/35030533" },
@@ -107,6 +166,7 @@ export const games: Game[] = [
 		role: "Lead Developer",
 		icon: "/games/fnaf-online.png",
 		url: "https://www.roblox.com/games/5043294598",
+		platform: "Roblox",
 		universeId: 1743278024,
 		visits: 6_595_452,
 		publisher: { name: "FNAF Online", url: "https://www.roblox.com/communities/6289160" },
@@ -121,6 +181,7 @@ export const games: Game[] = [
 		role: "Lead Developer, Programming",
 		icon: "/games/freddys-ultimate-roleplay.png",
 		url: "https://www.roblox.com/games/2788099687",
+		platform: "Roblox",
 		universeId: 1008390962,
 		visits: 92_757_331,
 		publisher: { name: "Music Box Media", url: "https://www.roblox.com/communities/4698621" },
@@ -130,6 +191,7 @@ export const games: Game[] = [
 		role: "Lead Developer, Programming",
 		icon: "/games/waterpark-paradise.png",
 		url: "https://www.roblox.com/games/3363124861",
+		platform: "Roblox",
 		universeId: 1205113536,
 		visits: 28_593,
 		publisher: { name: "Waterpark Paradise", url: "https://www.roblox.com/communities/5004663" },
@@ -139,6 +201,7 @@ export const games: Game[] = [
 		role: "Programmer",
 		icon: "/games/the-border.png",
 		url: "https://www.roblox.com/games/1927139201",
+		platform: "Roblox",
 		universeId: 696145244,
 		visits: 15_159_943,
 		publisher: { name: "Aegis International", url: "https://www.roblox.com/communities/2744682" },
@@ -148,6 +211,7 @@ export const games: Game[] = [
 		role: "Bot Developer",
 		icon: "/games/run-a-dentist.png",
 		url: "https://www.roblox.com/games/542016179",
+		platform: "Roblox",
 		universeId: 212934057,
 		visits: 30_263_750,
 		publisher: { name: "Teethyz Dentist", url: "https://www.roblox.com/communities/2957840" },
@@ -157,6 +221,7 @@ export const games: Game[] = [
 		role: "Programmer",
 		icon: "/games/koala-cafe.png",
 		url: "https://www.roblox.com/games/961426258",
+		platform: "Roblox",
 		universeId: 400174870,
 		visits: 35_450_347,
 		publisher: { name: "Koala Association", url: "https://www.roblox.com/communities/937709" },
@@ -166,6 +231,7 @@ export const games: Game[] = [
 		role: "Lead Developer",
 		icon: "/games/the-2d-multiverse-rp.png",
 		url: "https://www.roblox.com/games/253293579",
+		platform: "Roblox",
 		universeId: 104566326,
 		visits: 21_998_395,
 		publisher: { name: "The Pony Project", url: "https://www.roblox.com/communities/851605" },

@@ -13,11 +13,16 @@
 </script>
 
 {#if item.icon}
-	<img class="shrink-0 bg-surface object-cover {className}" src={item.icon} alt="" loading="lazy" />
+	<img
+		class={["shrink-0 bg-surface", item.platform === "Core" ? "aspect-video" : "aspect-square", className]}
+		src={item.icon}
+		alt=""
+		loading="lazy"
+	/>
 {:else}
 	<div
 		aria-hidden="true"
-		class="flex shrink-0 items-center justify-center bg-tint font-display font-bold text-accent {className}"
+		class="flex aspect-square shrink-0 items-center justify-center bg-tint font-display font-bold text-accent {className}"
 	>
 		{initials}
 	</div>

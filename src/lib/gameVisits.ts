@@ -1,7 +1,9 @@
 import { readable, type Readable } from "svelte/store";
 import { games, type Game } from "#lib/data/experience.ts";
 
-const universeIds: Set<number> = new Set(games.flatMap((game: Game): number[] => (game.url ? [game.universeId] : [])));
+const universeIds: Set<number> = new Set(
+	games.flatMap((game: Game): number[] => ("universeId" in game ? [game.universeId] : [])),
+);
 
 type Visits = ReadonlyMap<number, number>;
 

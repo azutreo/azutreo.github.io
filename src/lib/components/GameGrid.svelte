@@ -11,7 +11,7 @@
 	{#each games as game (game.url ?? game.name)}
 		<li class="flex min-w-0 flex-col gap-4 rounded-xl bg-surface p-4 wrap-anywhere xl:p-5">
 			<div class="flex items-start gap-4">
-				<GameIcon item={game} class="size-20 rounded-lg text-3xl xl:size-24" />
+				<GameIcon item={game} class="w-20 rounded-lg text-3xl xl:w-24" />
 				<div class="min-w-0">
 					<h3 class="font-display text-lg leading-tight font-bold tracking-tight">
 						{#if game.url !== undefined}

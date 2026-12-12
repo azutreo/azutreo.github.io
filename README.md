@@ -6,7 +6,7 @@ Azutreo's game portfolio is a static SvelteKit site built with Svelte 5 and Tail
 
 Edit the games in `src/lib/data/experience.ts`. The grid follows the order of the list. Keep the data limited to public credits because the list is included in the browser bundle. Add cover art to `static/games/`. Games without artwork use initials.
 
-Roblox cards link to each game's place and its publishing group, which may differ from the employer. Store the universe ID and a verified visit total with each game. The page renders that total with a plus sign, then requests fresh totals from RoProxy in one batch per page load. The saved figure stays visible if the request fails or JavaScript is off. Games without a Roblox listing omit both links and visit counts.
+Each linked game has a publisher, cover, and saved visit total. Roblox cards use a universe ID to refresh visits through RoProxy in one batch per page load. Core cards use the "Total Played" figure from the linked game page and never enter the Roblox request. A plus sign marks saved totals. Credits without a public listing omit links and counts.
 
 ## Scripts
 
