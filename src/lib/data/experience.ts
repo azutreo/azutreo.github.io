@@ -18,7 +18,7 @@ const corePublisher: LinkedGame["publisher"] = {
 export const games: Game[] = [
 	{
 		name: "Squishy Merge Tycoon",
-		role: "Founder",
+		role: "Creator",
 		icon: "/games/squishy-merge-tycoon.png",
 		url: "https://www.roblox.com/games/95279272515211",
 		platform: "Roblox",
@@ -28,7 +28,7 @@ export const games: Game[] = [
 	},
 	{
 		name: "Clean the Mansion!",
-		role: "Founder",
+		role: "Creator",
 		icon: "/games/clean-the-mansion.png",
 		url: "https://www.roblox.com/games/134108294478152",
 		platform: "Roblox",
@@ -38,7 +38,7 @@ export const games: Game[] = [
 	},
 	{
 		name: "Battleground Rivals",
-		role: "Founder",
+		role: "Creator",
 		icon: "/games/battleground-rivals.png",
 		url: "https://www.roblox.com/games/91946222530575",
 		platform: "Roblox",
@@ -48,7 +48,7 @@ export const games: Game[] = [
 	},
 	{
 		name: "Heaven Line Simulator",
-		role: "Founder",
+		role: "Creator",
 		icon: "/games/heaven-line-simulator.png",
 		url: "https://www.roblox.com/games/106628058766619",
 		platform: "Roblox",
@@ -58,7 +58,7 @@ export const games: Game[] = [
 	},
 	{
 		name: "Roblox Fight Club",
-		role: "Founder",
+		role: "Creator",
 		icon: "/games/roblox-fight-club.png",
 		url: "https://www.roblox.com/games/766364417",
 		platform: "Roblox",
@@ -95,7 +95,7 @@ export const games: Game[] = [
 	},
 	{
 		name: "Nick's Party",
-		role: "Lead Developer",
+		role: "Creator",
 		icon: "/games/nicks-party.jpg",
 		url: "https://www.coregames.com/games/7e8820/nicks-party",
 		platform: "Core",
@@ -104,7 +104,7 @@ export const games: Game[] = [
 	},
 	{
 		name: "Oil War Tycoon [PREVIEW]",
-		role: "Programmer",
+		role: "Creator",
 		icon: "/games/oil-war-tycoon.jpg",
 		url: "https://www.coregames.com/games/86c76b/oil-war-tycoon-preview",
 		platform: "Core",

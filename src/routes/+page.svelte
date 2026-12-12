@@ -3,7 +3,7 @@
 	import GameGrid from "#lib/components/GameGrid.svelte";
 	import { games } from "#lib/data/experience.ts";
 
-	const title: string = "Azutreo - Roblox Game Developer";
+	const title: string = "Azutreo - Game Developer";
 	const description: string = "I've been building games on Roblox since 2017. I led weekly updates for Car Dealership Tycoon at Gamefam and worked on The Emote Shop at Supersocial. These days, I design, program, and publish my own games.";
 </script>
 
@@ -18,7 +18,7 @@
 	<header class="grid items-center gap-6 py-10 sm:py-14 md:grid-cols-5 md:gap-10 lg:py-16">
 		<div class="md:col-span-2">
 			<h1 class="font-display text-6xl font-extrabold tracking-tighter lg:text-7xl">Azutreo</h1>
-			<p class="mt-2 font-mono text-sm font-bold tracking-widest text-accent uppercase">Roblox Game Developer</p>
+			<p class="mt-2 font-mono text-sm font-bold tracking-widest text-accent uppercase">Game Developer</p>
 		</div>
 		<div class="md:col-span-3">
 			<h2 class="font-display text-2xl font-bold tracking-tight">About Me</h2>
