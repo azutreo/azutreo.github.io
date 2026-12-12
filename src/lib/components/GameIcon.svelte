@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { WorkItem } from "#lib/data/experience.ts";
+	import type { Game } from "#lib/data/experience.ts";
 
-	let { item, class: className = "" }: { item: WorkItem; class?: string } = $props();
+	let { item, class: className = "" }: { item: Game; class?: string } = $props();
 
 	const initials: string = $derived(
 		item.name

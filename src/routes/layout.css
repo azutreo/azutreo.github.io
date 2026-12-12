@@ -3,7 +3,7 @@
 
 @theme {
 	--color-background: light-dark(#faf9f6, #141415);
-	--color-surface: light-dark(#eeedf0, #232325);
+	--color-surface: light-dark(#ffffff, #232325);
 	--color-border: light-dark(#dcdbe1, #37373c);
 	--color-foreground: light-dark(#1b1923, #f6f5f9);
 	--color-muted: light-dark(#595764, #bcbac5);
@@ -26,6 +26,10 @@
 		@apply bg-accent text-background;
 	}
 
+	:focus-visible {
+		@apply outline-2 outline-offset-4 outline-accent;
+	}
+
 	a[href] {
 		cursor: pointer;
 	}
@@ -44,6 +48,10 @@
 		--color-muted: var(--color-foreground);
 		--color-border: var(--color-foreground);
 		--color-accent: light-dark(#45218c, #dbcaff);
+	}
+
+	li {
+		outline: 1px solid currentColor;
 	}
 
 	a {
